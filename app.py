@@ -175,14 +175,38 @@ PLANS = {
 }
 
 # --- GREITI PATIEKALAI (GALIMA LENGVAI PASIKEISTI ČIA) ---
-QUICK_MEALS = [
-    {"label": "🍳 3 kiaušiniai + duona\n420 kcal | 24g b.", "name": "3 kiaušiniai + duona", "kcal": 420, "p": 24, "c": 26, "f": 24},
-    {"label": "🥣 Varškė 200 g\n260 kcal | 34g b.", "name": "Varškė 200 g (9%)", "kcal": 260, "p": 34, "c": 6, "f": 10},
-    {"label": "🥩 Mėsa + garnyras\n650 kcal | 45g b.", "name": "Kiauliena/jautiena su garnyru", "kcal": 650, "p": 45, "c": 50, "f": 28},
-    {"label": "🍗 Vištiena + daržovės\n480 kcal | 48g b.", "name": "Vištiena su daržovėmis", "kcal": 480, "p": 48, "c": 25, "f": 18},
-    {"label": "🐟 Žuvis + daržovės\n450 kcal | 40g b.", "name": "Kepta žuvis su daržovėmis", "kcal": 450, "p": 40, "c": 15, "f": 24},
-    {"label": "☕ Kava su pienu\n60 kcal | 3g b.", "name": "Kava su pienu", "kcal": 60, "p": 3, "c": 5, "f": 3},
-]
+.block-container {
+     padding-top: 3.5rem !important;
+     padding-bottom: 2.5rem !important;
+     padding-left: 0.85rem !important;
+     padding-right: 0.85rem !important;
+     max-width: 520px !important;
+   }
+
+   /* Stambūs mygtukai nykščiui (su teksto perkėlimu į kitą eilutę) */
+   div.stButton > button {
+     min-height: 68px !important;
+     height: auto !important;
+     font-size: 1.02rem !important;
+     font-weight: 700 !important;
+     border-radius: 12px !important;
+     padding: 0.65rem 0.9rem !important;
+     border: 1px solid #475569 !important;
+     background-color: #1E293B !important;
+     color: #F8FAFC !important;
+     line-height: 1.3 !important;
+     white-space: normal !important;
+   }
+   div.stButton > button p {
+     white-space: normal !important;
+     overflow: visible !important;
+     text-overflow: clip !important;
+     word-break: break-word !important;
+     line-height: 1.35 !important;
+   }
+   div.stButton > button:hover {
+     border-color: #F59E0B !important;
+   }
 
 WORKOUT_COLS = ["Data", "Diena", "Rezimas", "Atlikta", "Pratimai", "Pastabos"]
 CHECKIN_COLS = ["Data", "Alkunes", "Kairys_kelis", "Dubens_sonai", "Svoris_kg", "Pastaba"]
