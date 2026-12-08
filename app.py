@@ -19,28 +19,37 @@ st.markdown(
     """
     <style>
       .block-container {
-        padding-top: 0.9rem !important;
-        padding-bottom: 2.5rem !important;
-        padding-left: 0.85rem !important;
-        padding-right: 0.85rem !important;
-        max-width: 520px !important;
-      }
+     padding-top: 3.5rem !important;
+     padding-bottom: 2.5rem !important;
+     padding-left: 0.85rem !important;
+     padding-right: 0.85rem !important;
+     max-width: 520px !important;
+   }
 
-      /* Stambūs mygtukai nykščiui (kaip suvestinėje) */
-      div.stButton > button {
-        min-height: 68px !important;
-        font-size: 1.02rem !important;
-        font-weight: 700 !important;
-        border-radius: 12px !important;
-        padding: 0.65rem 0.9rem !important;
-        border: 1px solid #475569 !important;
-        background-color: #1E293B !important;
-        color: #F8FAFC !important;
-        line-height: 1.3 !important;
-      }
-      div.stButton > button:hover {
-        border-color: #F59E0B !important;
-      }
+   /* Stambūs mygtukai nykščiui (su teksto perkėlimu į kitą eilutę) */
+   div.stButton > button {
+     min-height: 68px !important;
+     height: auto !important;
+     font-size: 1.02rem !important;
+     font-weight: 700 !important;
+     border-radius: 12px !important;
+     padding: 0.65rem 0.9rem !important;
+     border: 1px solid #475569 !important;
+     background-color: #1E293B !important;
+     color: #F8FAFC !important;
+     line-height: 1.3 !important;
+     white-space: normal !important;
+   }
+   div.stButton > button p {
+     white-space: normal !important;
+     overflow: visible !important;
+     text-overflow: clip !important;
+     word-break: break-word !important;
+     line-height: 1.35 !important;
+   }
+   div.stButton > button:hover {
+     border-color: #F59E0B !important;
+   }
 
       /* Šiandienos treniruotės ir AI mygtuko išskyrimas */
       div[class*="st-key-menu_today_"] button,
