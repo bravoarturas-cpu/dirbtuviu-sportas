@@ -175,13 +175,14 @@ PLANS = {
 }
 
 # --- GREITI PATIEKALAI (GALIMA LENGVAI PASIKEISTI ČIA) ---
-.block-container {
-     padding-top: 3.5rem !important;
-     padding-bottom: 2.5rem !important;
-     padding-left: 0.85rem !important;
-     padding-right: 0.85rem !important;
-     max-width: 520px !important;
-   }
+QUICK_MEALS = [
+    {"label": "🍳 3 kiaušiniai + duona  \n420 kcal | 24g b.", "name": "3 kiaušiniai + duona", "kcal": 420, "p": 24, "c": 26, "f": 24},
+    {"label": "🥣 Varškė 200 g  \n260 kcal | 34g b.", "name": "Varškė 200 g (9%)", "kcal": 260, "p": 34, "c": 6, "f": 10},
+    {"label": "🥩 Mėsa + garnyras  \n650 kcal | 45g b.", "name": "Kiauliena/jautiena su garnyru", "kcal": 650, "p": 45, "c": 50, "f": 28},
+    {"label": "🍗 Vištiena + daržovės  \n480 kcal | 48g b.", "name": "Vištiena su daržovėmis", "kcal": 480, "p": 48, "c": 25, "f": 18},
+    {"label": "🐟 Žuvis + daržovės  \n450 kcal | 40g b.", "name": "Kepta žuvis su daržovėmis", "kcal": 450, "p": 40, "c": 15, "f": 24},
+    {"label": "☕ Kava su pienu  \n60 kcal | 3g b.", "name": "Kava su pienu", "kcal": 60, "p": 3, "c": 5, "f": 3},
+]
 
    /* Stambūs mygtukai nykščiui (su teksto perkėlimu į kitą eilutę) */
    div.stButton > button {
