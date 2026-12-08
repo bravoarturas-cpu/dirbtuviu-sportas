@@ -14,42 +14,42 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --- MOBILUS CSS (STAMBŪS MYGTUKAI, RAUDONAS UŽDARYMAS, ŽALIAS IŠSAUGOJIMAS) ---
+# --- MOBILUS CSS (NENUKIRPTAS VIRŠUS, STAMBŪS MYGTUKAI, 2 EILUČIŲ TEKSTAS) ---
 st.markdown(
     """
     <style>
       .block-container {
-     padding-top: 3.5rem !important;
-     padding-bottom: 2.5rem !important;
-     padding-left: 0.85rem !important;
-     padding-right: 0.85rem !important;
-     max-width: 520px !important;
-   }
+        padding-top: 3.5rem !important;
+        padding-bottom: 2.5rem !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+        max-width: 520px !important;
+      }
 
-   /* Stambūs mygtukai nykščiui (su teksto perkėlimu į kitą eilutę) */
-   div.stButton > button {
-     min-height: 68px !important;
-     height: auto !important;
-     font-size: 1.02rem !important;
-     font-weight: 700 !important;
-     border-radius: 12px !important;
-     padding: 0.65rem 0.9rem !important;
-     border: 1px solid #475569 !important;
-     background-color: #1E293B !important;
-     color: #F8FAFC !important;
-     line-height: 1.3 !important;
-     white-space: normal !important;
-   }
-   div.stButton > button p {
-     white-space: normal !important;
-     overflow: visible !important;
-     text-overflow: clip !important;
-     word-break: break-word !important;
-     line-height: 1.35 !important;
-   }
-   div.stButton > button:hover {
-     border-color: #F59E0B !important;
-   }
+      /* Stambūs mygtukai nykščiui su teksto perkėlimu į kitą eilutę */
+      div.stButton > button {
+        min-height: 68px !important;
+        height: auto !important;
+        font-size: 1.02rem !important;
+        font-weight: 700 !important;
+        border-radius: 12px !important;
+        padding: 0.65rem 0.9rem !important;
+        border: 1px solid #475569 !important;
+        background-color: #1E293B !important;
+        color: #F8FAFC !important;
+        line-height: 1.3 !important;
+        white-space: normal !important;
+      }
+      div.stButton > button p {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: break-word !important;
+        line-height: 1.35 !important;
+      }
+      div.stButton > button:hover {
+        border-color: #F59E0B !important;
+      }
 
       /* Šiandienos treniruotės ir AI mygtuko išskyrimas */
       div[class*="st-key-menu_today_"] button,
@@ -92,9 +92,10 @@ st.markdown(
 
       /* Greito maisto mygtukai */
       div[class*="st-key-quick_meal_"] button {
-        min-height: 62px !important;
-        font-size: 0.9rem !important;
-        padding: 0.45rem 0.6rem !important;
+        min-height: 68px !important;
+        height: auto !important;
+        font-size: 0.92rem !important;
+        padding: 0.5rem 0.6rem !important;
       }
     </style>
     """,
@@ -174,7 +175,7 @@ PLANS = {
     },
 }
 
-# --- GREITI PATIEKALAI (GALIMA LENGVAI PASIKEISTI ČIA) ---
+# --- GREITI PATIEKALAI (DVIEM EILUTĖMIS BE NUKIRPIMO) ---
 QUICK_MEALS = [
     {"label": "🍳 3 kiaušiniai + duona  \n420 kcal | 24g b.", "name": "3 kiaušiniai + duona", "kcal": 420, "p": 24, "c": 26, "f": 24},
     {"label": "🥣 Varškė 200 g  \n260 kcal | 34g b.", "name": "Varškė 200 g (9%)", "kcal": 260, "p": 34, "c": 6, "f": 10},
@@ -183,31 +184,6 @@ QUICK_MEALS = [
     {"label": "🐟 Žuvis + daržovės  \n450 kcal | 40g b.", "name": "Kepta žuvis su daržovėmis", "kcal": 450, "p": 40, "c": 15, "f": 24},
     {"label": "☕ Kava su pienu  \n60 kcal | 3g b.", "name": "Kava su pienu", "kcal": 60, "p": 3, "c": 5, "f": 3},
 ]
-
-   /* Stambūs mygtukai nykščiui (su teksto perkėlimu į kitą eilutę) */
-   div.stButton > button {
-     min-height: 68px !important;
-     height: auto !important;
-     font-size: 1.02rem !important;
-     font-weight: 700 !important;
-     border-radius: 12px !important;
-     padding: 0.65rem 0.9rem !important;
-     border: 1px solid #475569 !important;
-     background-color: #1E293B !important;
-     color: #F8FAFC !important;
-     line-height: 1.3 !important;
-     white-space: normal !important;
-   }
-   div.stButton > button p {
-     white-space: normal !important;
-     overflow: visible !important;
-     text-overflow: clip !important;
-     word-break: break-word !important;
-     line-height: 1.35 !important;
-   }
-   div.stButton > button:hover {
-     border-color: #F59E0B !important;
-   }
 
 WORKOUT_COLS = ["Data", "Diena", "Rezimas", "Atlikta", "Pratimai", "Pastabos"]
 CHECKIN_COLS = ["Data", "Alkunes", "Kairys_kelis", "Dubens_sonai", "Svoris_kg", "Pastaba"]
@@ -476,7 +452,7 @@ if st.session_state.page == "menu":
     kcal_t = st.session_state.kcal_target
     prot_t = st.session_state.prot_target
     if st.button(
-        f"🍽️ MITYBA ŠIANDIEN\n{today_kcal} / {kcal_t} kcal  •  {today_prot} / {prot_t} g baltymų",
+        f"🍽️ MITYBA ŠIANDIEN  \n{today_kcal} / {kcal_t} kcal  •  {today_prot} / {prot_t} g baltymų",
         key="menu_food",
         width="stretch",
     ):
@@ -569,7 +545,6 @@ elif st.session_state.page == "workout":
                 },
                 WORKOUT_COLS,
             )
-            # Išvalom žymėjimus šiai dienai
             for idx in range(len(exercises)):
                 st.session_state.done_map.pop(f"{day_code}_{mode}_{idx}", None)
             st.toast("Treniruotė išsaugota!", icon="✅")
@@ -582,7 +557,6 @@ elif st.session_state.page == "workout":
 elif st.session_state.page == "nutrition":
     close_button("n")
 
-    # Saugus formos išvalymas prieš atvaizduojant laukelius
     if st.session_state.pop("clear_meal_form", False):
         st.session_state.meal_name = ""
         st.session_state.meal_kcal = 0
